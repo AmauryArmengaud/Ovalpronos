@@ -32,6 +32,9 @@ class Command(BaseCommand):
             self.stdout.write(title)
             self._write_section(_("Landing page"), report['landing'], with_views=True)
             self._write_section(_("Outside the landing page"), report['other'], with_views=False)
+            self.stdout.write(f"\n{_('Active players per round')}")
+            for row in report['rounds']:
+                self.stdout.write(f"{row['round']}  {row['players']}")
 
     def _write_section(self, title, section, with_views):
         header = [_("Source")]

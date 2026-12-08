@@ -420,7 +420,6 @@ VPS cron (07:00 UTC)  → python manage.py sync_matches
 VPS cron (*/10 * * * *) → python scripts/sync_live_scores.py
 VPS cron (Tue 10:00 UTC) → python scripts/update_odds.py
 VPS cron (10:00 UTC daily) → python manage.py send_deadline_reminders
-VPS cron (02:30 UTC daily) → python manage.py sync_brevo_contacts
 GitHub Actions push → SSH → ~/deploy.sh (git pull, migrate, collectstatic, restart gunicorn)
 Email: Brevo transactional API (django-anymail)
 SSL: Let's Encrypt (certbot)

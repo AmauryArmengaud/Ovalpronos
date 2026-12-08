@@ -330,12 +330,13 @@ def campaign_report(competition, since=None):
     A sign-up belongs to the landing when its first known page is that landing;
     sign-ups of the period that entered elsewhere are reported apart, without views.
     `since` defaults to the first recorded landing view (campaign start).
-    Returns {'since', 'landing': {'rows', 'total'}, 'other': {'rows', 'total'}};
+    Returns {'since', 'landing': {'rows', 'total'}, 'other': {'rows', 'total'}, 'rounds'};
     each row: source, views (None outside the landing), signups, conversion, activated, leagues.
+    'rounds' lists, for the whole competition, the players with at least one prediction per round.
     """
     from collections import defaultdict
     from django.contrib.auth import get_user_model
-    from django.db.models import Exists, OuterRef, Sum
+    from django.db.models import Count, Exists, F, Min, OuterRef, Sum
     from django.urls import reverse
     from django.utils import timezone
     from apps.leagues.models import League
@@ -381,7 +382,21 @@ def campaign_report(competition, since=None):
         total_views = sum(views.values()) if with_views else None
         return {'rows': rows, 'total': _funnel_row('', total_views, totals)}
 
-    return {'since': since, 'landing': section(funnels['landing'], True), 'other': section(funnels['other'], False)}
+    # Not limited to `since`: retention is read across the whole competition, every player included
+    rounds = list(
+        Prediction.objects.filter(match__competition=competition)
+        .values(round=F('match__round'))
+        .annotate(first_kickoff=Min('match__datetime'), players=Count('user', distinct=True))
+        .order_by('first_kickoff')
+        .values('round', 'players')
+    )
+
+    return {
+        'since': since,
+        'landing': section(funnels['landing'], True),
+        'other': section(funnels['other'], False),
+        'rounds': rounds,
+    }
 
 
 def _funnel_row(source, views, stats):

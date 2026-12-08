@@ -178,7 +178,6 @@ La sync est pilotée par le **cron VPS** — GitHub Actions n'est utilisé qu'en
 | `*/10 * * * *` | `python scripts/sync_live_scores.py` | Scores en direct et finaux via Gemini, exit silencieux si pas de match |
 | `0 10 * * 2` | `python scripts/update_odds.py` | Mise à jour cotes Gemini (mardi) |
 | `0 10 * * *` | `python manage.py send_deadline_reminders` | Rappels deadline |
-| `30 2 * * *` | `python manage.py sync_brevo_contacts` | Attributs Brevo de la relance 2023 |
 
 En développement, déclencher manuellement :
 ```bash
