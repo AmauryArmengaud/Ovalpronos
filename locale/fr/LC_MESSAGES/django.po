@@ -3139,3 +3139,24 @@ msgstr "Mise à jour des cotes lancée pour %(count)s match(s), rafraîchis la p
 #, python-format
 msgid "%(count)s match(es) ignored: they have started or are hidden."
 msgstr "%(count)s match(s) ignoré(s) : ils ont déjà commencé ou sont masqués."
+
+#: templates/admin/matches/campaign_report.html
+#: apps/matches/management/commands/report_campaign.py
+msgid "Active players per round"
+msgstr "Joueurs actifs par journée"
+
+#: templates/admin/matches/campaign_report.html
+msgid "Players"
+msgstr "Joueurs"
+
+#: templates/admin/matches/campaign_report.html
+msgid "No prediction yet."
+msgstr "Aucun prono pour l'instant."
+
+#: templates/admin/matches/campaign_report.html
+msgid ""
+"Players per round: at least one prediction on that round, whole competition, "
+"regardless of the date above."
+msgstr ""
+"Joueurs par journée : au moins un prono sur la journée, sur toute la "
+"compétition, quelle que soit la date ci-dessus."

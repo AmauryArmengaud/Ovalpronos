@@ -56,5 +56,25 @@
 {% include "admin/matches/_campaign_report_table.html" with section=report.landing caption=_("Landing page") with_views=True %}
 {% include "admin/matches/_campaign_report_table.html" with section=report.other caption=_("Outside the landing page") with_views=False %}
 
+<div class="module campaign-report-scroll">
+  <table class="campaign-report-table">
+    <caption>{% trans "Active players per round" %}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{% trans "Round" %}</th>
+        <th scope="col" class="num">{% trans "Players" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in report.rounds %}
+      <tr><th scope="row">{{ row.round }}</th><td class="num">{{ row.players }}</td></tr>
+      {% empty %}
+      <tr><td colspan="2">{% trans "No prediction yet." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<p class="help">{% trans "Players per round: at least one prediction on that round, whole competition, regardless of the date above." %}</p>
 <p class="help">{% trans "Activated: at least one prediction. Views exclude logged-in players and link-preview bots; reloads count." %}</p>
 {% endblock %}

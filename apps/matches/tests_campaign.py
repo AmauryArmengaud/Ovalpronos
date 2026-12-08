@@ -91,6 +91,19 @@ class CampaignReportTest(TestCase):
         self.assertIn(['direct', '1', '0', '0'], lines)
         self.assertIn('Hors landing', out.getvalue())
 
+    def test_rounds_count_distinct_players_in_kickoff_order(self):
+        later = make_match(self.comp, make_team(), make_team(), round='2',
+                           datetime=timezone.now() + timedelta(days=7))
+        first = self.comp.matches.exclude(pk=later.pk).get()
+        old_player = make_user()
+        old_player.date_joined = timezone.now() - timedelta(days=60)
+        old_player.save()
+        make_prediction(old_player, first)
+        make_prediction(old_player, later)
+        report = campaign_report(self.comp, timezone.localdate() + timedelta(days=1))
+        # since only filters the funnel: the player who joined long ago still counts
+        self.assertEqual(report['rounds'], [{'round': '1', 'players': 2}, {'round': '2', 'players': 1}])
+
     def test_command_rejects_unknown_competition_and_bad_date(self):
         with self.assertRaises(CommandError):
             call_command('report_campaign', 'nope')

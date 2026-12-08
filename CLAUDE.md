@@ -119,8 +119,8 @@ python manage.py send_results_summary --competition-id=X --round=Y  # Email resu
 python manage.py deactivate_ended_competitions  # Set is_active=False on competitions past end_date
 python manage.py cleanup_bot_accounts           # Purge fake accounts (--dry-run / --since / --yes)
 python manage.py import_invitations contacts.csv --output tokens.csv  # Relaunch campaign: pre-filled sign-up links for 2023 players, tokens for Brevo
-python manage.py sync_brevo_contacts           # Relaunch campaign: push INSCRIT_V2, LIGUE_NOM, NB_MEMBRES_LIGUE to Brevo (nightly cron + before each send)
-python manage.py report_campaign NATIONS [--since 2026-11-01]  # Landing funnel per source: views, sign-ups, conversion, activated, leagues; sign-ups that entered elsewhere listed apart. Same report in admin: Compétitions > "Campagne"
+python manage.py send_announcement --template-id N [--without-predictions CODE] [--dry-run]  # Brevo template to every active account (competition launch, reminder)
+python manage.py report_campaign NATIONS [--since 2026-11-01]  # Landing funnel per source: views, sign-ups, conversion, activated, leagues; sign-ups that entered elsewhere listed apart; active players per round. Same report in admin: Compétitions > "Campagne"
 
 # Run tests (mandatory before deploy)
 python manage.py test apps
@@ -321,7 +321,6 @@ Crontab de l'utilisateur `amaury` sur le VPS Hetzner. Logs dans `/home/amaury/lo
 | `*/10 * * * *` | `python scripts/sync_live_scores.py` | Scores live et finaux via Gemini, exit silencieux si pas de match |
 | `0 10 * * 2` | `python scripts/update_odds.py` | Mise à jour cotes Gemini (mardi 10h00 UTC) |
 | `0 10 * * *` | `python manage.py send_deadline_reminders` | Rappels deadline quotidiens (10h00 UTC) |
-| `30 2 * * *` | `python manage.py sync_brevo_contacts` | Relance 2023 : `INSCRIT_V2`, `LIGUE_NOM`, `NB_MEMBRES_LIGUE` vers Brevo (log `sync_brevo.log`, check Healthchecks `sync-brevo-contacts`) |
 
 Logrotate : `/etc/logrotate.d/ovalpronos` — rotation hebdomadaire, 12 semaines, compression.
 
